@@ -113,6 +113,13 @@ const sidebarEn: DefaultTheme.SidebarItem[] = [
         { text: 'Storage', link: '/gonetdicom/examples/storage' },
         { text: 'Verification', link: '/gonetdicom/examples/verification' },
       ] },
+      {
+        text: 'Tutorials',
+        items: [
+          { text: 'Write an SCU', link: '/gonetdicom/tutorials/create-scu' },
+          { text: 'Write an SCP', link: '/gonetdicom/tutorials/create-scp' },
+        ],
+      },
       { text: 'API reference', link: '/gonetdicom/reference' },
     ],
   },
@@ -197,6 +204,13 @@ const sidebarZh: DefaultTheme.SidebarItem[] = [
         { text: '存储（C-STORE）', link: '/zh/gonetdicom/examples/storage' },
         { text: '验证（C-ECHO）', link: '/zh/gonetdicom/examples/verification' },
       ] },
+      {
+        text: '教程',
+        items: [
+          { text: '写一个 SCU', link: '/zh/gonetdicom/tutorials/create-scu' },
+          { text: '写一个 SCP', link: '/zh/gonetdicom/tutorials/create-scp' },
+        ],
+      },
       { text: 'API 参考', link: '/zh/gonetdicom/reference' },
     ],
   },
