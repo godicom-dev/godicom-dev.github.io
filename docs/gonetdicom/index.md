@@ -1,5 +1,7 @@
 # gonetdicom
 
+Start with the [C-ECHO example](./examples#run-an-example). For a PACS connection, read about [AE titles and presentation contexts](./associations), then see the [API reference](./reference) for package signatures.
+
 [![Release](https://img.shields.io/github/v/release/godicom-dev/gonetdicom?label=release&color=007d9c)](https://github.com/godicom-dev/gonetdicom/releases)
 [![CI](https://github.com/godicom-dev/gonetdicom/actions/workflows/ci.yml/badge.svg)](https://github.com/godicom-dev/gonetdicom/actions/workflows/ci.yml)
 [![GoDoc](https://pkg.go.dev/badge/github.com/godicom-dev/gonetdicom)](https://pkg.go.dev/github.com/godicom-dev/gonetdicom)

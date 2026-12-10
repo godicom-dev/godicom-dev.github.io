@@ -1,5 +1,7 @@
 # godicom
 
+先从[读取和修改数据集](./datasets)开始，再按[任务示例](./examples)查找像素数据、JSON 或专用数据集的用法。各包的函数签名可从 [API 参考](./reference)进入。
+
 [![Release](https://img.shields.io/github/v/release/godicom-dev/godicom?label=release&color=007d9c)](https://github.com/godicom-dev/godicom/releases)
 [![CI](https://github.com/godicom-dev/godicom/actions/workflows/ci.yml/badge.svg)](https://github.com/godicom-dev/godicom/actions/workflows/ci.yml)
 [![GoDoc](https://pkg.go.dev/badge/github.com/godicom-dev/godicom)](https://pkg.go.dev/github.com/godicom-dev/godicom)

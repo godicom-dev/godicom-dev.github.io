@@ -1,5 +1,7 @@
 # godicom
 
+Start with [reading and editing a dataset](./datasets), then use the [task-based examples](./examples) for pixel data, JSON, and specialized datasets. Find package signatures in the [API reference](./reference).
+
 [![Release](https://img.shields.io/github/v/release/godicom-dev/godicom?label=release&color=007d9c)](https://github.com/godicom-dev/godicom/releases)
 [![CI](https://github.com/godicom-dev/godicom/actions/workflows/ci.yml/badge.svg)](https://github.com/godicom-dev/godicom/actions/workflows/ci.yml)
 [![GoDoc](https://pkg.go.dev/badge/github.com/godicom-dev/godicom)](https://pkg.go.dev/github.com/godicom-dev/godicom)

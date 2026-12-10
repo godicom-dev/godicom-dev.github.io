@@ -37,12 +37,13 @@ func main() {
 	err = ae.Serve(ctx, ln, ae.ServerConfig{
 		AETitle:                  "STORESCP",
 		AcceptedAbstractSyntaxes: ae.AllStorageSOPClasses,
-		OnCStore: func(_ context.Context, req ae.StoreRequest) uint16 {
-			if req.Data == nil || req.FileMeta == nil {
+		OnCStore: func(_ context.Context, req ae.StoreEvent) uint16 {
+			ds, err := req.Decode()
+			if err != nil || req.FileMeta == nil || !godicom.UID(req.AffectedSOPInstanceUID).IsValid() {
 				return status.ProcessingFailure
 			}
-			fd := &godicom.FileDataset{Dataset: req.Data, FileMeta: req.FileMeta}
-			err := fd.SaveAs(req.AffectedSOPInstanceUID+".dcm",
+			fd := &godicom.FileDataset{Dataset: ds, FileMeta: req.FileMeta}
+			err = fd.SaveAs(req.AffectedSOPInstanceUID+".dcm",
 				&godicom.WriteOptions{EnforceFileFormat: true})
 			if err != nil {
 				return status.ProcessingFailure
@@ -62,7 +63,7 @@ func main() {
 不要把 SCU 示例里的 `context.WithTimeout` 拿来复用。十秒的超时会让服务器十秒后就关掉。通常你要的是 `signal.NotifyContext`。
 :::
 
-handler 在 `req.Data` 里收到一个解码好的 `*godicom.Dataset`，在 `req.FileMeta` 里收到 File Meta，所以写出一个合规的 Part 10 文件就是一次带 `EnforceFileFormat: true` 的 `SaveAs` —— 实例进来时所用的传输语法已经在 File Meta 里了。
+handler 用 `req.Decode()` 解码收到的数据集，在 `req.FileMeta` 里收到 File Meta，所以写出一个合规的 Part 10 文件就是一次带 `EnforceFileFormat: true` 的 `SaveAs` —— 实例进来时所用的传输语法已经在 File Meta 里了。
 
 ## 接受的 abstract syntax {#accepted-abstract-syntaxes}
 

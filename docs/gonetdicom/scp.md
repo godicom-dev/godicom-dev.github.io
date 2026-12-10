@@ -39,12 +39,13 @@ func main() {
 	err = ae.Serve(ctx, ln, ae.ServerConfig{
 		AETitle:                  "STORESCP",
 		AcceptedAbstractSyntaxes: ae.AllStorageSOPClasses,
-		OnCStore: func(_ context.Context, req ae.StoreRequest) uint16 {
-			if req.Data == nil || req.FileMeta == nil {
+		OnCStore: func(_ context.Context, req ae.StoreEvent) uint16 {
+			ds, err := req.Decode()
+			if err != nil || req.FileMeta == nil || !godicom.UID(req.AffectedSOPInstanceUID).IsValid() {
 				return status.ProcessingFailure
 			}
-			fd := &godicom.FileDataset{Dataset: req.Data, FileMeta: req.FileMeta}
-			err := fd.SaveAs(req.AffectedSOPInstanceUID+".dcm",
+			fd := &godicom.FileDataset{Dataset: ds, FileMeta: req.FileMeta}
+			err = fd.SaveAs(req.AffectedSOPInstanceUID+".dcm",
 				&godicom.WriteOptions{EnforceFileFormat: true})
 			if err != nil {
 				return status.ProcessingFailure
@@ -66,7 +67,7 @@ shuts the server down after ten seconds. `signal.NotifyContext` is usually what
 you want.
 :::
 
-The handler receives a decoded `*godicom.Dataset` in `req.Data` and the File Meta
+The handler decodes the received dataset with `req.Decode()` and receives the File Meta
 in `req.FileMeta`, so writing a conformant Part 10 file is a `SaveAs` with
 `EnforceFileFormat: true` — the transfer syntax the instance arrived under is
 already in the File Meta.
