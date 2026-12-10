@@ -1,6 +1,6 @@
 # gonetdicom
 
-先运行 [C-ECHO 示例](./examples#run-an-example)。连接 PACS 前，阅读 [AE Title 和表示上下文](./associations)。各包的函数签名可从 [API 参考](./reference)进入。
+先运行 [C-ECHO 示例](./examples#run-an-example)。连接 PACS 前，阅读[应用实体](./concepts/application-entity)与[表示上下文](./concepts/presentation-contexts)。各包的函数签名可从 [API 参考](./reference)进入。
 
 [![Release](https://img.shields.io/github/v/release/godicom-dev/gonetdicom?label=release&color=007d9c)](https://github.com/godicom-dev/gonetdicom/releases)
 [![CI](https://github.com/godicom-dev/gonetdicom/actions/workflows/ci.yml/badge.svg)](https://github.com/godicom-dev/gonetdicom/actions/workflows/ci.yml)

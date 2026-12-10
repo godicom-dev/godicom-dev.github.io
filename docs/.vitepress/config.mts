@@ -73,12 +73,19 @@ const sidebarEn: DefaultTheme.SidebarItem[] = [
     items: [
       { text: 'Getting started', link: '/gonetdicom/' },
       {
+        text: 'Concepts',
+        items: [
+          { text: 'Application entities', link: '/gonetdicom/concepts/application-entity' },
+          { text: 'Presentation contexts', link: '/gonetdicom/concepts/presentation-contexts' },
+          { text: 'Associations', link: '/gonetdicom/concepts/association' },
+        ],
+      },
+      {
         text: 'User guide',
         items: [
           { text: 'SCU — sending', link: '/gonetdicom/scu' },
           { text: 'SCP — serving', link: '/gonetdicom/scp' },
           { text: 'DICOMweb', link: '/gonetdicom/dicomweb' },
-          { text: 'Associations', link: '/gonetdicom/associations' },
         ],
       },
       { text: 'Examples', link: '/gonetdicom/examples', collapsed: true, items: [
@@ -133,12 +140,19 @@ const sidebarZh: DefaultTheme.SidebarItem[] = [
     items: [
       { text: '入门', link: '/zh/gonetdicom/' },
       {
+        text: '概念',
+        items: [
+          { text: '应用实体', link: '/zh/gonetdicom/concepts/application-entity' },
+          { text: '表示上下文', link: '/zh/gonetdicom/concepts/presentation-contexts' },
+          { text: '关联', link: '/zh/gonetdicom/concepts/association' },
+        ],
+      },
+      {
         text: '用户指南',
         items: [
           { text: 'SCU — 发送', link: '/zh/gonetdicom/scu' },
           { text: 'SCP — 提供服务', link: '/zh/gonetdicom/scp' },
           { text: 'DICOMweb', link: '/zh/gonetdicom/dicomweb' },
-          { text: '应用实体与关联', link: '/zh/gonetdicom/associations' },
         ],
       },
       { text: '示例', link: '/zh/gonetdicom/examples', collapsed: true, items: [
