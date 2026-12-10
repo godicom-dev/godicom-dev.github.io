@@ -75,9 +75,26 @@ const sidebarEn: DefaultTheme.SidebarItem[] = [
       {
         text: 'Concepts',
         items: [
+          { text: 'UIDs', link: '/gonetdicom/concepts/uids' },
+          { text: 'The information model', link: '/gonetdicom/concepts/information-model' },
           { text: 'Application entities', link: '/gonetdicom/concepts/application-entity' },
           { text: 'Presentation contexts', link: '/gonetdicom/concepts/presentation-contexts' },
           { text: 'Associations', link: '/gonetdicom/concepts/association' },
+        ],
+      },
+      {
+        text: 'Presentation',
+        items: [
+          { text: 'Negotiation', link: '/gonetdicom/presentation/negotiation' },
+          { text: 'Role selection', link: '/gonetdicom/presentation/role-selection' },
+          { text: 'Private contexts', link: '/gonetdicom/presentation/private-contexts' },
+        ],
+      },
+      {
+        text: 'Events',
+        items: [
+          { text: 'Event types', link: '/gonetdicom/events/types' },
+          { text: 'Handlers', link: '/gonetdicom/events/handlers' },
         ],
       },
       {
@@ -142,9 +159,26 @@ const sidebarZh: DefaultTheme.SidebarItem[] = [
       {
         text: '概念',
         items: [
+          { text: 'UID', link: '/zh/gonetdicom/concepts/uids' },
+          { text: '信息模型', link: '/zh/gonetdicom/concepts/information-model' },
           { text: '应用实体', link: '/zh/gonetdicom/concepts/application-entity' },
           { text: '表示上下文', link: '/zh/gonetdicom/concepts/presentation-contexts' },
           { text: '关联', link: '/zh/gonetdicom/concepts/association' },
+        ],
+      },
+      {
+        text: '表示层',
+        items: [
+          { text: '协商', link: '/zh/gonetdicom/presentation/negotiation' },
+          { text: '角色选择', link: '/zh/gonetdicom/presentation/role-selection' },
+          { text: '私有上下文', link: '/zh/gonetdicom/presentation/private-contexts' },
+        ],
+      },
+      {
+        text: '事件',
+        items: [
+          { text: '事件类型', link: '/zh/gonetdicom/events/types' },
+          { text: '处理器', link: '/zh/gonetdicom/events/handlers' },
         ],
       },
       {
