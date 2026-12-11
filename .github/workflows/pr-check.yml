@@ -24,8 +24,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          # lastUpdated in config.mts reads git history for each page, so a
-          # shallow clone changes the build output.
+          # Starlight reads each page's last-updated date from git history, so
+          # a shallow clone changes the build output.
           fetch-depth: 0
 
       - uses: actions/setup-node@v4

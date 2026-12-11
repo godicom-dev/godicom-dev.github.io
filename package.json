@@ -1,13 +1,16 @@
 {
   "name": "godicom-site",
   "private": true,
+  "type": "module",
   "scripts": {
-    "dev": "vitepress dev docs",
-    "build": "vitepress build docs",
-    "check": "vitepress build docs && node scripts/check-i18n.cjs",
-    "serve": "vitepress serve docs"
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro build && node scripts/check-i18n.cjs"
   },
   "devDependencies": {
-    "vitepress": "^1.6.4"
+    "@astrojs/markdown-remark": "^7.4.0",
+    "@astrojs/starlight": "^0.43.2",
+    "astro": "^7.5.0"
   }
 }

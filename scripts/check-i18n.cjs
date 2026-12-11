@@ -1,9 +1,9 @@
-// Post-build check over docs/.vitepress/dist: every internal link resolves,
-// every fragment exists, and the Chinese mirror under /zh/ has the same pages
-// and the same heading anchors as the English tree.
+// Post-build check over dist: every internal link resolves, every fragment
+// exists, and the Chinese mirror under /zh/ has the same pages and the same
+// heading anchors as the English tree.
 //
 // Anchors are read out of the built HTML rather than recomputed from the
-// markdown, because reimplementing VitePress's slugifier gets it wrong in
+// markdown, because reimplementing the heading slugger gets it wrong in
 // exactly the cases that matter (punctuation, leading digits).
 //
 //   npm run check
@@ -12,7 +12,7 @@
 const fs = require('fs')
 const path = require('path')
 
-const DIST = path.join(__dirname, '..', 'docs', '.vitepress', 'dist')
+const DIST = path.join(__dirname, '..', 'dist')
 
 if (!fs.existsSync(DIST)) {
   console.error(`no build output at ${DIST} — run npm run build first`)
@@ -36,13 +36,15 @@ function toUrl(file) {
   return '/' + rel
 }
 
-// Only the ids VitePress puts on headings; the theme's own scaffolding ids
-// (#app, #VPSidebarNav, …) are not link targets.
+// Only the ids the content headings carry; Starlight's own scaffolding ids
+// (starlight__on-this-page, …) are not link targets.
 function headingAnchors(html) {
   const set = new Set()
   const re = /<h[2-6][^>]*\bid="([^"]+)"/g
   let m
-  while ((m = re.exec(html)) !== null) set.add(m[1])
+  while ((m = re.exec(html)) !== null) {
+    if (!m[1].startsWith('starlight__')) set.add(m[1])
+  }
   return set
 }
 
